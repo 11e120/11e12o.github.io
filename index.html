@@ -255,6 +255,229 @@
   }
   .note b { color: var(--text); font-weight: 600; }
 
+  /* ---------- AI 写诗 ---------- */
+  .poem-form { margin-top: 1.5rem; }
+  .field { margin-bottom: 1.5rem; }
+  .field-label {
+    display: block;
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin-bottom: .625rem;
+  }
+  .genre-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .genre {
+    position: relative;
+    cursor: pointer;
+  }
+  .genre input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .genre span {
+    display: inline-block;
+    padding: .3rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: .875rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: transparent;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .genre:hover span { border-color: var(--accent); }
+  .genre input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .genre input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 6.5rem;
+    resize: vertical;
+    padding: .75rem .875rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.7;
+    transition: border-color .2s ease;
+  }
+  textarea::placeholder { color: var(--muted); opacity: .8; }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  .field-hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: .4rem;
+    font-size: .75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .poem-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .875rem;
+  }
+  .poem-generate {
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    padding: .55rem 1.25rem;
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .poem-generate:hover:not(:disabled) { opacity: .9; }
+  .poem-generate:active:not(:disabled) { transform: translateY(1px); }
+  .poem-generate:disabled { opacity: .55; cursor: wait; }
+  .poem-status { font-size: .8125rem; color: var(--muted); }
+  .poem-error {
+    margin: 1.25rem 0 0;
+    padding: .625rem .875rem;
+    border: 1px solid rgba(180, 73, 58, .35);
+    border-radius: 8px;
+    background: rgba(180, 73, 58, .07);
+    color: #b4493a;
+    font-size: .875rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .poem-error {
+      color: #e08a7a;
+      background: rgba(224, 138, 122, .09);
+      border-color: rgba(224, 138, 122, .35);
+    }
+  }
+  .poem-result {
+    margin-top: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .poem-result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .65rem 1.125rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .75rem;
+    color: var(--muted);
+  }
+  .poem-copy {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    padding: .15rem .7rem;
+    font: inherit;
+    font-size: .75rem;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .poem-copy:hover { border-color: var(--accent); color: var(--accent); }
+  .poem-text {
+    padding: 1.75rem 1.25rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: center;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 2.1;
+    letter-spacing: .06em;
+  }
+  .poem-text.is-modern {
+    text-align: left;
+    font-family: inherit;
+    letter-spacing: .01em;
+    line-height: 1.9;
+  }
+  .poem-settings {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: .875rem;
+  }
+  .poem-settings summary {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    list-style: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  .poem-settings summary::-webkit-details-marker { display: none; }
+  .poem-settings summary::before {
+    content: "+";
+    font-size: .875rem;
+    line-height: 1;
+  }
+  .poem-settings[open] summary::before { content: "−"; }
+  .poem-settings-body { padding-top: .875rem; }
+  .key-row {
+    display: flex;
+    gap: .5rem;
+  }
+  .key-row input {
+    flex: 1;
+    min-width: 0;
+    padding: .5rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .875rem;
+  }
+  .key-row input:focus { outline: none; border-color: var(--accent); }
+  .key-row button {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    padding: .35rem .7rem;
+    font: inherit;
+    font-size: .75rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .key-row button:hover { border-color: var(--accent); color: var(--accent); }
+  .poem-settings-body p {
+    margin: .625rem 0 0;
+    font-size: .8125rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  @media (max-width: 480px) {
+    .poem-text { padding: 1.5rem 1rem; font-size: 1rem; }
+  }
+
   figure {
     margin: 1.5rem 0 2.25rem;
   }
@@ -373,6 +596,10 @@
     <h2>已完成</h2>
     <ul class="list">
       <li>
+        <span><a href="#poem">AI 写诗</a> — 接入 DeepSeek，按体裁与意境生成诗句</span>
+        <span class="meta">2026</span>
+      </li>
+      <li>
         <span><a href="#mlp">MLP 的参数学习</a> — 纯 NumPy 实现 + 10 张训练过程图表</span>
         <span class="meta">2026</span>
       </li>
@@ -389,6 +616,69 @@
         <span class="meta">2025</span>
       </li>
     </ul>
+  </section>
+
+  <hr class="rule">
+
+  <div class="project-head" id="poem">
+    <p class="eyebrow">工具 · 2026</p>
+    <h2 class="project-title">AI 写诗</h2>
+    <p class="tagline">选择诗歌体裁，写下你想要的意境与情感，让 DeepSeek 为你落笔成诗。</p>
+  </div>
+
+  <section>
+    <h3 class="kicker">创作</h3>
+
+    <form class="poem-form" id="poem-form" novalidate>
+      <div class="field">
+        <span class="field-label" id="poem-genre-label">诗歌体裁</span>
+        <div class="genre-grid" role="radiogroup" aria-labelledby="poem-genre-label">
+          <label class="genre"><input type="radio" name="poem-genre" value="现代诗" checked><span>现代诗</span></label>
+          <label class="genre"><input type="radio" name="poem-genre" value="五言绝句"><span>五言绝句</span></label>
+          <label class="genre"><input type="radio" name="poem-genre" value="七言绝句"><span>七言绝句</span></label>
+          <label class="genre"><input type="radio" name="poem-genre" value="古体诗"><span>古体诗</span></label>
+          <label class="genre"><input type="radio" name="poem-genre" value="乐府诗"><span>乐府诗</span></label>
+          <label class="genre"><input type="radio" name="poem-genre" value="五言律诗"><span>五言律诗</span></label>
+          <label class="genre"><input type="radio" name="poem-genre" value="七言律诗"><span>七言律诗</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="poem-mood">意境与情感</label>
+        <textarea id="poem-mood" name="poem-mood" rows="3" maxlength="300" placeholder="例如：深秋的江边，一叶孤舟听雨，思念远方的故乡" required></textarea>
+        <div class="field-hint">
+          <span>写下画面、氛围或想表达的心情</span>
+          <span id="poem-mood-count">0 / 300</span>
+        </div>
+      </div>
+
+      <div class="poem-actions">
+        <button type="submit" class="poem-generate" id="poem-generate">生成诗句</button>
+        <span class="poem-status" id="poem-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <p class="poem-error" id="poem-error" role="alert" hidden></p>
+
+    <div class="poem-result" id="poem-result" hidden>
+      <div class="poem-result-head">
+        <span id="poem-meta"></span>
+        <button type="button" class="poem-copy" id="poem-copy">复制诗句</button>
+      </div>
+      <div class="poem-text" id="poem-text"></div>
+    </div>
+
+    <details class="poem-settings" id="poem-settings">
+      <summary>API 设置</summary>
+      <div class="poem-settings-body">
+        <label class="field-label" for="poem-key">DeepSeek API Key</label>
+        <div class="key-row">
+          <input id="poem-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+          <button type="button" id="poem-key-toggle" aria-label="显示 API Key">显示</button>
+        </div>
+        <p>请前往 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台</a> 创建 API Key。密钥只保存在当前浏览器的 localStorage 中，不会写入本网页；生成诗句时，浏览器会直接请求 <code>api.deepseek.com</code>。</p>
+      </div>
+    </details>
   </section>
 
   <hr class="rule">
@@ -605,6 +895,234 @@ python train_visualize.py  # 出全部图，约 30 秒</code></pre>
     if (!target) return;
     var y = target.getBoundingClientRect().top + window.pageYOffset - 40;
     window.scrollTo({ top: y, behavior: 'instant' });
+  });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var API_URL = 'https://api.deepseek.com/chat/completions';
+  var MODEL = 'deepseek-flash';
+  var STORAGE_KEY = 'deepseek_api_key';
+  var MAX_MOOD = 300;
+
+  var GENRES = {
+    '现代诗': '自由体新诗：10～20 行，分 2～4 节，每节 2～5 行；意象具体、语言凝练、节奏自然，不强求押韵，不套用古诗句式。',
+    '五言绝句': '五言绝句：共四句，每句五字（共二十字）；第二、四句押平声韵（首句可押可不押）；平仄符合五言绝句格律，避免孤平与三平尾。',
+    '七言绝句': '七言绝句：共四句，每句七字（共二十八字）；第二、四句押平声韵（首句可押可不押）；平仄符合七言绝句格律，避免孤平与三平尾。',
+    '古体诗': '古体诗：四句以上，通篇以五言或七言为主；偶句押韵，可以换韵，不要求对仗与严格平仄；风格古朴，可叙事或抒情。',
+    '乐府诗': '乐府诗：四句以上，可沿用乐府旧题或自拟新题；句式长短错落，可以换韵，可重章叠句、铺陈叙事或直抒胸臆，富有音乐性。',
+    '五言律诗': '五言律诗：共八句，每句五字（共四十字）；第二、四、六、八句押平声韵（首句可押可不押）；中间两联（颔联、颈联）对仗；平仄符合五言律诗格律。',
+    '七言律诗': '七言律诗：共八句，每句七字（共五十六字）；第二、四、六、八句押平声韵（首句可押可不押）；中间两联（颔联、颈联）对仗；平仄符合七言律诗格律。'
+  };
+
+  var SYSTEM_PROMPT = [
+    '你是一位精通中国古典诗词格律与现代诗写作的中文诗人。',
+    '请严格按照用户选择的体裁和给定的意境、情感，创作一首原创中文诗。',
+    '规则：',
+    '1. 严格遵守该体裁的句数、字数、押韵、平仄、对仗等格律要求。',
+    '2. 只输出诗歌本身，不要输出任何解释、赏析、说明、Markdown 标记或多余的话。',
+    '3. 可以有一个标题，标题单独占一行并用《》括起；不写作者署名，也不要模仿或改写已有名句。',
+    '4. 意象具体新鲜，情感自然含蓄，避免口号化和辞藻堆砌。',
+    '5. 全文使用简体中文。'
+  ].join('\n');
+
+  var form = document.getElementById('poem-form');
+  var mood = document.getElementById('poem-mood');
+  var moodCount = document.getElementById('poem-mood-count');
+  var generate = document.getElementById('poem-generate');
+  var statusEl = document.getElementById('poem-status');
+  var errorEl = document.getElementById('poem-error');
+  var resultEl = document.getElementById('poem-result');
+  var metaEl = document.getElementById('poem-meta');
+  var textEl = document.getElementById('poem-text');
+  var copyBtn = document.getElementById('poem-copy');
+  var settings = document.getElementById('poem-settings');
+  var keyInput = document.getElementById('poem-key');
+  var keyToggle = document.getElementById('poem-key-toggle');
+
+  var loading = false;
+
+  function readStoredKey() {
+    try { return localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { return ''; }
+  }
+  function storeKey(value) {
+    try { localStorage.setItem(STORAGE_KEY, value); } catch (e) {}
+  }
+  function clearError() {
+    errorEl.hidden = true;
+    errorEl.textContent = '';
+  }
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+  function cleanPoem(raw) {
+    var s = String(raw || '').trim();
+    s = s.replace(/^```[a-zA-Z]*\s*\n?/, '').replace(/\n?```\s*$/, '');
+    return s.trim();
+  }
+  function errorMessage(status, detail) {
+    if (status === 401) return 'API Key 无效或已过期，请在「API 设置」中检查后重试。';
+    if (status === 402) return 'DeepSeek 账户余额不足，请充值后重试。';
+    if (status === 429) return '请求过于频繁或额度已用尽，请稍后再试。';
+    if (status >= 500) return 'DeepSeek 服务暂时不可用，请稍后再试。';
+    if (status === 400 || status === 422) return '请求参数有误' + (detail ? '：' + detail : '。');
+    return '请求失败（HTTP ' + status + '）' + (detail ? '：' + detail : '。');
+  }
+  function askDeepSeek(genre, moodText, key) {
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 90000) : null;
+    return fetch(API_URL, {
+      method: 'POST',
+      signal: controller ? controller.signal : undefined,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + key
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          {
+            role: 'user',
+            content: '体裁：' + genre + '\n格律要求：' + GENRES[genre] +
+              '\n意境与情感：' + moodText + '\n请只输出符合要求的诗。'
+          }
+        ],
+        thinking: { type: 'disabled' },
+        stream: false,
+        temperature: 1.0,
+        max_tokens: 1024
+      })
+    }).then(function (res) {
+      return res.text().then(function (body) {
+        var data = null;
+        try { data = JSON.parse(body); } catch (e) {}
+        if (!res.ok) {
+          var detail = data && data.error && data.error.message ? data.error.message : '';
+          throw new Error(errorMessage(res.status, detail));
+        }
+        var content = data && data.choices && data.choices[0] &&
+          data.choices[0].message && data.choices[0].message.content;
+        var poem = cleanPoem(content);
+        if (!poem) throw new Error('模型没有返回诗句，请重试。');
+        return poem;
+      });
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') throw new Error('请求超时，请稍后重试。');
+      if (err instanceof TypeError) throw new Error('网络请求失败，请检查网络连接后重试。');
+      throw err;
+    }).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+  function fallbackCopy(value) {
+    var ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function updateMoodCount() {
+    moodCount.textContent = mood.value.length + ' / ' + MAX_MOOD;
+  }
+
+  var savedKey = readStoredKey();
+  if (savedKey) keyInput.value = savedKey;
+  else settings.open = true;
+
+  updateMoodCount();
+  mood.addEventListener('input', updateMoodCount);
+  keyInput.addEventListener('input', function () {
+    storeKey(keyInput.value.trim());
+    clearError();
+  });
+  form.addEventListener('input', clearError);
+  keyToggle.addEventListener('click', function () {
+    var show = keyInput.type === 'password';
+    keyInput.type = show ? 'text' : 'password';
+    keyToggle.textContent = show ? '隐藏' : '显示';
+    keyToggle.setAttribute('aria-label', show ? '隐藏 API Key' : '显示 API Key');
+  });
+  mood.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (form.requestSubmit) form.requestSubmit();
+      else generate.click();
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (loading) return;
+
+    var checked = form.querySelector('input[name="poem-genre"]:checked');
+    var genre = checked ? checked.value : '';
+    var moodText = mood.value.trim();
+    var key = keyInput.value.trim();
+
+    clearError();
+
+    if (!GENRES[genre]) { showError('请选择一种诗歌体裁。'); return; }
+    if (!moodText) { showError('请先写下诗的意境与情感。'); mood.focus(); return; }
+    if (!key) {
+      settings.open = true;
+      showError('请先填写 DeepSeek API Key，再生成诗句。');
+      keyInput.focus();
+      return;
+    }
+    storeKey(key);
+
+    loading = true;
+    generate.disabled = true;
+    generate.textContent = '正在落笔…';
+    statusEl.textContent = 'DeepSeek 正在创作…';
+    form.setAttribute('aria-busy', 'true');
+
+    askDeepSeek(genre, moodText, key).then(function (poem) {
+      textEl.textContent = poem;
+      textEl.classList.toggle('is-modern', genre === '现代诗');
+      metaEl.textContent = 'DeepSeek · ' + genre;
+      resultEl.hidden = false;
+      copyBtn.textContent = '复制诗句';
+    }).catch(function (err) {
+      showError(err && err.message ? err.message : '生成失败，请稍后重试。');
+    }).finally(function () {
+      loading = false;
+      generate.disabled = false;
+      generate.textContent = '生成诗句';
+      statusEl.textContent = '';
+      form.removeAttribute('aria-busy');
+    });
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var value = textEl.textContent;
+    if (!value) return;
+    function done() {
+      copyBtn.textContent = '已复制';
+      setTimeout(function () {
+        if (copyBtn.textContent === '已复制') copyBtn.textContent = '复制诗句';
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () {
+        if (fallbackCopy(value)) done();
+        else showError('复制失败，请手动选择诗句复制。');
+      });
+    } else if (fallbackCopy(value)) {
+      done();
+    } else {
+      showError('复制失败，请手动选择诗句复制。');
+    }
   });
 })();
 </script>
