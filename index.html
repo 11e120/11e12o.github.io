@@ -478,6 +478,287 @@
     .poem-text { padding: 1.5rem 1rem; font-size: 1rem; }
   }
 
+  /* ---------- 车牌识别 ---------- */
+  [hidden] { display: none !important; }
+
+  .plate-upload-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1.5rem;
+  }
+  .plate-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .plate-file-input:focus-visible + .plate-upload-row .plate-btn.primary {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .plate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    padding: .45rem .8rem;
+    font: inherit;
+    font-size: .875rem;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .2s ease, color .2s ease, opacity .2s ease;
+  }
+  .plate-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .plate-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .plate-btn.primary:hover:not(:disabled) { color: var(--bg); opacity: .9; }
+  .plate-btn.danger:hover:not(:disabled) { border-color: #b4493a; color: #b4493a; }
+  .plate-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .plate-hint {
+    margin: .65rem 0 0;
+    color: var(--muted);
+    font-size: .8125rem;
+    line-height: 1.7;
+  }
+  .plate-stage {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 1rem;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    line-height: 0;
+  }
+  .plate-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .plate-selection {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    background: rgba(47, 107, 88, .16);
+    pointer-events: none;
+  }
+  .plate-status {
+    min-height: 1.25rem;
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: .8125rem;
+  }
+  .plate-error {
+    margin: 1.25rem 0 0;
+    padding: .625rem .875rem;
+    border: 1px solid rgba(180, 73, 58, .35);
+    border-radius: 8px;
+    background: rgba(180, 73, 58, .07);
+    color: #b4493a;
+    font-size: .875rem;
+  }
+  .plate-result {
+    margin-top: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .plate-result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .65rem 1.125rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .75rem;
+  }
+  .plate-copy {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    padding: .15rem .7rem;
+    font: inherit;
+    font-size: .75rem;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .plate-copy:hover { border-color: var(--accent); color: var(--accent); }
+  .plate-number {
+    padding: 1.25rem 1.125rem .5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .plate-char-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .375rem;
+    padding: 0 1rem .75rem;
+  }
+  .plate-char {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .05rem;
+    min-width: 2.15rem;
+    padding: .25rem .45rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: .625rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .plate-char b { color: var(--text); font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+  .plate-char.is-low b { color: #b4493a; }
+  .plate-result-note {
+    margin: 0;
+    padding: .5rem 1.125rem .9rem;
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .plate-note { margin-bottom: 0; }
+
+  .plate-help {
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .plate-train-form { margin: 1rem 0 1.25rem; }
+  .plate-train-form .field { margin-bottom: 0; }
+  .plate-train-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: .5rem;
+  }
+  .plate-train-input {
+    flex: 1;
+    min-width: 9rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: .06em;
+  }
+  .plate-train-input:focus { outline: none; border-color: var(--accent); }
+  .plate-train-input::placeholder { color: var(--muted); opacity: .75; letter-spacing: 0; }
+  .plate-train-status { font-size: .75rem; color: var(--muted); text-align: right; }
+  .plate-train-status.is-error { color: #b4493a; }
+  .plate-model-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .9rem;
+    padding: .75rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .75rem;
+  }
+  .plate-model-bar b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .plate-storage-warning {
+    margin: .75rem 0 0;
+    color: #b4493a;
+    font-size: .8125rem;
+    line-height: 1.7;
+  }
+  .plate-data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1rem 0 .75rem;
+  }
+  .plate-records {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    max-height: 22rem;
+    margin-top: .75rem;
+    overflow: auto;
+  }
+  .plate-record {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .5rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .plate-record img {
+    flex: 0 0 auto;
+    width: 6.5rem;
+    height: 2.1rem;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--panel);
+  }
+  .plate-record-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+  }
+  .plate-record-body b { font-size: .9375rem; letter-spacing: .06em; line-height: 1.4; overflow-wrap: anywhere; }
+  .plate-record-body span { color: var(--muted); font-size: .75rem; line-height: 1.5; }
+  .plate-record .plate-btn { flex: none; padding: .25rem .55rem; font-size: .75rem; }
+  .plate-empty { margin: .75rem 0 0; color: var(--muted); font-size: .8125rem; }
+
+  @media (prefers-color-scheme: dark) {
+    .plate-error {
+      color: #e08a7a;
+      background: rgba(224, 138, 122, .09);
+      border-color: rgba(224, 138, 122, .35);
+    }
+    .plate-char.is-low b,
+    .plate-train-status.is-error,
+    .plate-storage-warning,
+    .plate-btn.danger:hover:not(:disabled) { color: #e08a7a; }
+    .plate-btn.danger:hover:not(:disabled) { border-color: #e08a7a; }
+  }
+  @media (max-width: 480px) {
+    .plate-number { padding: 1rem .9rem .4rem; font-size: 1.625rem; letter-spacing: .1em; }
+    .plate-train-row { flex-direction: column; align-items: stretch; }
+    .plate-train-row .plate-btn { align-self: flex-start; }
+    .plate-record img { width: 5rem; height: 1.7rem; }
+    .plate-model-bar { gap: .2rem .6rem; }
+  }
+
   figure {
     margin: 1.5rem 0 2.25rem;
   }
@@ -600,6 +881,10 @@
         <span class="meta">2026</span>
       </li>
       <li>
+        <span><a href="#plate">车牌识别</a> — 纯前端识别车牌号，可人工标注并本地训练</span>
+        <span class="meta">2026</span>
+      </li>
+      <li>
         <span><a href="#mlp">MLP 的参数学习</a> — 纯 NumPy 实现 + 10 张训练过程图表</span>
         <span class="meta">2026</span>
       </li>
@@ -682,6 +967,90 @@
   </section>
 
   <hr class="rule">
+
+  <div class="project-head" id="plate">
+    <p class="eyebrow">工具 · 2026</p>
+    <h2 class="project-title">车牌识别</h2>
+    <p class="tagline">上传车牌照片，在浏览器本地输出车牌号；也可以人工核对车牌号，把这张车牌加入训练。</p>
+    <div class="facts">
+      <span>纯前端</span>
+      <span>本地训练</span>
+      <span>训练记录可导出</span>
+    </div>
+  </div>
+
+  <section>
+    <h3 class="kicker">识别</h3>
+
+    <input class="plate-file-input" id="plate-file" type="file" accept="image/*">
+    <div class="plate-upload-row">
+      <label class="plate-btn primary" for="plate-file">选择车牌照片</label>
+      <button type="button" class="plate-btn" id="plate-recognize" disabled>重新识别</button>
+      <button type="button" class="plate-btn" id="plate-clear-crop" disabled>清除框选</button>
+    </div>
+    <p class="plate-hint">支持 7 位普通车牌与 8 位新能源车牌；图片只在本机浏览器处理，不会上传。若自动定位失败（例如白牌），可在照片上拖动框选车牌后重新识别。</p>
+
+    <div class="plate-stage" id="plate-stage" hidden>
+      <img id="plate-image" alt="待识别的车牌照片" draggable="false">
+      <div class="plate-selection" id="plate-selection" hidden></div>
+    </div>
+    <p class="plate-hint" id="plate-crop-hint" hidden>在照片上拖动可以手动框选车牌；不框选时会自动定位车牌。</p>
+
+    <p class="plate-status" id="plate-status" role="status" aria-live="polite"></p>
+    <p class="plate-error" id="plate-error" role="alert" hidden></p>
+
+    <div class="plate-result" id="plate-result" hidden>
+      <div class="plate-result-head">
+        <span id="plate-result-meta">识别结果</span>
+        <button type="button" class="plate-copy" id="plate-copy">复制车牌号</button>
+      </div>
+      <div class="plate-number" id="plate-result-text"></div>
+      <div class="plate-char-list" id="plate-char-list"></div>
+      <p class="plate-result-note" id="plate-result-note" hidden></p>
+    </div>
+
+    <div class="note plate-note">
+      <b>模型说明：</b>这是纯前端的轻量识别模型——先定位车牌、切分字符，再用内置字形模板和你的训练样本做最近邻分类，不是通用深度学习 OCR。清晰、正面、车牌占比较大的照片效果最好；倾斜、反光、夜间或遮挡时可能失败，可以拖动框选后重试，或人工校对车牌号再加入训练。
+    </div>
+  </section>
+
+  <section>
+    <h3 class="kicker">训练</h3>
+    <p class="plate-help">给当前照片填写正确车牌号并加入训练，切分出的每个字符都会成为你的样本；之后遇到同类字符时，模型会优先参考它。</p>
+
+    <form class="plate-train-form" id="plate-train-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="plate-train-label">正确车牌号</label>
+        <div class="plate-train-row">
+          <input class="plate-train-input" id="plate-train-label" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例如：京A12345 或 沪AD12345" required>
+          <button type="submit" class="plate-btn primary" id="plate-train" disabled>加入训练</button>
+        </div>
+        <div class="field-hint">
+          <span>7 位普通车牌 / 8 位新能源车牌，不含“·”</span>
+          <span class="plate-train-status" id="plate-train-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </form>
+
+    <div class="plate-model-bar">
+      <span>内置字形模板 <b id="plate-template-count">按需加载</b></span>
+      <span>训练记录 <b id="plate-record-count">0</b> 张</span>
+      <span>字符样本 <b id="plate-sample-count">0</b> 个</span>
+    </div>
+    <p class="plate-storage-warning" id="plate-storage-warning" hidden>当前浏览器无法使用 IndexedDB，训练数据只会保留到本次页面关闭。</p>
+
+    <div class="plate-data-actions">
+      <button type="button" class="plate-btn" id="plate-export" disabled>导出训练数据</button>
+      <label class="plate-btn" for="plate-import">导入训练数据</label>
+      <input id="plate-import" type="file" accept="application/json,.json" hidden>
+      <button type="button" class="plate-btn danger" id="plate-clear-all" disabled>清空训练记录</button>
+    </div>
+
+    <div class="plate-records" id="plate-records"></div>
+    <p class="plate-empty" id="plate-empty">还没有训练记录。选择照片、填写正确车牌号并点击“加入训练”即可。</p>
+
+    <p class="plate-hint">训练记录保存在当前浏览器的 IndexedDB 中：刷新后仍在，换设备或清除浏览器数据会丢失。可导出 JSON 备份；记录不会写入 GitHub 仓库，也不会发送到服务器。保存的是车牌区域的裁剪图，不是整张照片。</p>
+  </section>
 
   <div class="project-head" id="mlp">
     <p class="eyebrow">项目 · 2026</p>
@@ -1126,5 +1495,1656 @@ python train_visualize.py  # 出全部图，约 30 秒</code></pre>
   });
 })();
 </script>
+  <script>
+(function () {
+  'use strict';
+
+  var PROVINCE_CHARS = '京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼';
+  var EXTRA_CJK = '使领军警学港澳临挂试';
+  var ALNUM = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var SYNTH_CHARS = uniqueChars(PROVINCE_CHARS + EXTRA_CJK + ALNUM);
+  var FS = 24;
+  var FD = FS * FS;
+  var TEMPLATE_SIZE = 96;
+  var TEMPLATE_FONT_SIZE = 64;
+  var PLATE_LABEL_RE = /^[\u4e00-\u9fffA-Z0-9]{7,8}$/;
+  var DB_NAME = 'plate-recognizer';
+  var DB_VERSION = 1;
+  var LOW_CONFIDENCE = 0.45;
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function nextTick() { return new Promise(function (resolve) { setTimeout(resolve, 0); }); }
+  function uniqueChars(s) {
+    var seen = Object.create(null);
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (!seen[ch]) { seen[ch] = 1; out.push(ch); }
+    }
+    return out;
+  }
+
+  var ui = {
+    file: $('plate-file'),
+    recognize: $('plate-recognize'),
+    clearCrop: $('plate-clear-crop'),
+    stage: $('plate-stage'),
+    image: $('plate-image'),
+    selection: $('plate-selection'),
+    cropHint: $('plate-crop-hint'),
+    status: $('plate-status'),
+    error: $('plate-error'),
+    result: $('plate-result'),
+    resultMeta: $('plate-result-meta'),
+    resultText: $('plate-result-text'),
+    charList: $('plate-char-list'),
+    resultNote: $('plate-result-note'),
+    copy: $('plate-copy'),
+    trainForm: $('plate-train-form'),
+    trainLabel: $('plate-train-label'),
+    train: $('plate-train'),
+    trainStatus: $('plate-train-status'),
+    templateCount: $('plate-template-count'),
+    recordCount: $('plate-record-count'),
+    sampleCount: $('plate-sample-count'),
+    storageWarning: $('plate-storage-warning'),
+    exportBtn: $('plate-export'),
+    importInput: $('plate-import'),
+    clearAll: $('plate-clear-all'),
+    records: $('plate-records'),
+    empty: $('plate-empty')
+  };
+
+  if (!ui.file || !ui.recognize || !ui.stage || !ui.image || !ui.trainForm) return;
+
+  var state = {
+    srcImage: null,
+    srcUrl: '',
+    workCanvas: null,
+    manualBox: null,
+    autoBox: null,
+    lastResult: null,
+    job: 0,
+    busy: false,
+    loading: false,
+    trainingBusy: false,
+    templates: null,
+    templatePromise: null,
+    userSamples: [],
+    records: [],
+    db: null,
+    storageOK: false,
+    storageReady: null,
+    labelTouched: false,
+    drag: null
+  };
+  var copyTimer = 0;
+
+  // ---------------------------------------------------------------------
+  // 基础工具
+  // ---------------------------------------------------------------------
+
+  function normalizeLabel(raw) {
+    var s = String(raw == null ? '' : raw).trim().toUpperCase();
+    s = s.replace(/[\uFF01-\uFF5E]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    });
+    s = s.replace(/[·•・.。_,，\-\s]/g, '');
+    return s;
+  }
+
+  function isValidLabel(s) {
+    return PLATE_LABEL_RE.test(s);
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function formatTime(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '时间未知';
+    return d.getFullYear() + '/' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' +
+      pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function makeId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function setStatus(message) {
+    ui.status.textContent = message || '';
+  }
+
+  function showError(message) {
+    ui.error.textContent = message || '';
+    ui.error.hidden = false;
+  }
+
+  function clearError() {
+    ui.error.textContent = '';
+    ui.error.hidden = true;
+  }
+
+  function setTrainMessage(message, isError) {
+    ui.trainStatus.textContent = message || '';
+    ui.trainStatus.classList.toggle('is-error', !!isError);
+  }
+
+  function showStorageWarning() {
+    state.storageOK = false;
+    ui.storageWarning.hidden = false;
+    ui.storageWarning.textContent = state.db
+      ? '训练数据无法写入浏览器存储（可能空间不足或存储被禁用），本次记录只保留在当前页面中。'
+      : '当前浏览器无法使用 IndexedDB，训练数据只会保留到本次页面关闭。';
+  }
+
+  // ---------------------------------------------------------------------
+  // 图像与车牌定位
+  // ---------------------------------------------------------------------
+
+  function loadImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        if (!img.naturalWidth || !img.naturalHeight) {
+          URL.revokeObjectURL(url);
+          reject(new Error('图片尺寸无效。'));
+          return;
+        }
+        resolve({ img: img, url: url });
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('图片无法读取，请换一张照片试试。'));
+      };
+      img.src = url;
+    });
+  }
+
+  function loadImageDataURL(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        if (!img.naturalWidth || !img.naturalHeight) {
+          reject(new Error('图片尺寸无效。'));
+          return;
+        }
+        resolve(img);
+      };
+      img.onerror = function () { reject(new Error('训练数据中的图片无法读取。')); };
+      img.src = url;
+    });
+  }
+
+  function makeWorkCanvas(img) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) throw new Error('图片尺寸无效。');
+    var max = 1600;
+    var scale = Math.min(1, max / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return canvas;
+  }
+
+  function isPlateColor(r, g, b) {
+    var max = Math.max(r, g, b);
+    if (max < 45) return false;
+    var min = Math.min(r, g, b);
+    var sat = (max - min) / max;
+    if (sat >= 0.24) {
+      if (b > 50 && b > r * 1.18 && b > g * 1.05) return true;
+      if (r > 65 && g > 45 && r > b * 1.30 && g > b * 1.10 && r >= g * 0.95) return true;
+      if (g > 50 && g > r * 1.08 && g > b * 1.04) return true;
+    }
+    // 新能源绿牌是从绿到白的渐变，浅色端饱和度会低于 0.24，但绿色通道仍略高于红/蓝；
+    // 否则自动定位只会框到左半边绿色，把 8 位车牌截成 7 位。
+    if (g > 80 && g > r * 1.01 && g > b * 1.01) return true;
+    return false;
+  }
+
+  function detectPlateBox(work) {
+    var sw = Math.min(360, work.width);
+    var scale = sw / work.width;
+    var sh = Math.max(1, Math.round(work.height * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = sw;
+    canvas.height = sh;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(work, 0, 0, work.width, work.height, 0, 0, sw, sh);
+    var data = ctx.getImageData(0, 0, sw, sh).data;
+    var n = sw * sh;
+    var mask = new Uint8Array(n);
+    var seen = new Uint8Array(n);
+    var i;
+    for (i = 0; i < n; i++) {
+      var p = i * 4;
+      if (isPlateColor(data[p], data[p + 1], data[p + 2])) mask[i] = 1;
+    }
+    var stack = new Int32Array(n);
+    var best = null;
+    for (var start = 0; start < n; start++) {
+      if (!mask[start] || seen[start]) continue;
+      var sp = 0;
+      stack[sp++] = start;
+      seen[start] = 1;
+      var minx = sw, maxx = -1, miny = sh, maxy = -1;
+      var area = 0;
+      var sumSat = 0;
+      while (sp > 0) {
+        var cur = stack[--sp];
+        var cy = (cur / sw) | 0;
+        var cx = cur - cy * sw;
+        if (cx < minx) minx = cx;
+        if (cx > maxx) maxx = cx;
+        if (cy < miny) miny = cy;
+        if (cy > maxy) maxy = cy;
+        area++;
+        var ci = cur * 4;
+        var r = data[ci], g = data[ci + 1], b = data[ci + 2];
+        var mx = Math.max(r, g, b);
+        if (mx > 0) sumSat += (mx - Math.min(r, g, b)) / mx;
+        if (cx > 0) {
+          var left = cur - 1;
+          if (mask[left] && !seen[left]) { seen[left] = 1; stack[sp++] = left; }
+        }
+        if (cx < sw - 1) {
+          var right = cur + 1;
+          if (mask[right] && !seen[right]) { seen[right] = 1; stack[sp++] = right; }
+        }
+        if (cy > 0) {
+          var up = cur - sw;
+          if (mask[up] && !seen[up]) { seen[up] = 1; stack[sp++] = up; }
+        }
+        if (cy < sh - 1) {
+          var down = cur + sw;
+          if (mask[down] && !seen[down]) { seen[down] = 1; stack[sp++] = down; }
+        }
+      }
+      if (area < 20) continue;
+      var bw = maxx - minx + 1;
+      var bh = maxy - miny + 1;
+      if (bw < 18 || bh < 5) continue;
+      var aspect = bw / bh;
+      if (aspect < 2.0 || aspect > 6.2) continue;
+      var areaRatio = area / n;
+      if (areaRatio < 0.0015) continue;
+      var fill = area / (bw * bh);
+      if (fill < 0.25 || fill > 0.96) continue;
+      var aspectScore = Math.exp(-Math.pow((aspect - 3.25) / 0.95, 2));
+      var fillScore = Math.exp(-Math.pow((fill - 0.82) / 0.16, 2));
+      var sizeScore = Math.min(1, Math.sqrt(areaRatio / 0.012));
+      var satAvg = sumSat / area;
+      var score = aspectScore * fillScore * (0.55 + 0.45 * sizeScore) * (0.7 + 0.3 * Math.min(1, satAvg));
+      if (areaRatio > 0.34) score *= 0.55;
+      if (!best || score > best.score) {
+        best = { score: score, minx: minx, maxx: maxx, miny: miny, maxy: maxy };
+      }
+    }
+    if (!best || best.score < 0.1) return null;
+    var k = work.width / sw;
+    var bx = best.minx * k;
+    var by = best.miny * k;
+    var bwidth = (best.maxx - best.minx + 1) * k;
+    var bheight = (best.maxy - best.miny + 1) * k;
+    var padX = bwidth * 0.004;
+    var padY = bheight * 0.012;
+    return {
+      x: bx - padX,
+      y: by - padY,
+      w: bwidth + padX * 2,
+      h: bheight + padY * 2
+    };
+  }
+
+  // ---------------------------------------------------------------------
+  // 字符分割（Otsu 墨迹图 + 投影）
+  // ---------------------------------------------------------------------
+
+  function otsu(hist) {
+    var total = 0, sum = 0;
+    for (var i = 0; i < 256; i++) { total += hist[i]; sum += i * hist[i]; }
+    var sumB = 0, wB = 0, best = -1, bestT = 0;
+    for (var t = 0; t < 256; t++) {
+      wB += hist[t];
+      if (!wB) continue;
+      var wF = total - wB;
+      if (!wF) break;
+      sumB += t * hist[t];
+      var mB = sumB / wB;
+      var mF = (sum - sumB) / wF;
+      var v = wB * wF * (mB - mF) * (mB - mF);
+      if (v > best) { best = v; bestT = t; }
+    }
+    return bestT;
+  }
+
+  function buildInkMap(data, w, h) {
+    var n = w * h;
+    var lum = new Float32Array(n);
+    var hist = new Int32Array(256);
+    var i, p = 0;
+    for (i = 0; i < n; i++, p += 4) {
+      var L = data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
+      lum[i] = L;
+      var li = Math.round(L);
+      if (li < 0) li = 0; else if (li > 255) li = 255;
+      hist[li]++;
+    }
+    var threshold = otsu(hist);
+    // 车牌背景通常占多数、字符笔画占少数。不能直接取直方图峰值作为背景：
+    // 绿牌渐变会让背景跨越很多亮度级，而黑色边框/文字会在某个暗值形成尖峰，
+    // 峰值法会把黑边框当成背景，导致整块绿色渐变被反转为“墨迹”。
+    var darkCount = 0, brightCount = 0;
+    for (var k = 0; k < 256; k++) {
+      if (k <= threshold) darkCount += hist[k]; else brightCount += hist[k];
+    }
+    var bgBright = brightCount >= darkCount;
+    function sideMedian(lowSide) {
+      var total = 0, acc = 0, v;
+      for (v = 0; v < 256; v++) {
+        if (lowSide ? v <= threshold : v > threshold) total += hist[v];
+      }
+      if (!total) return lowSide ? 0 : 255;
+      var target = total / 2;
+      for (v = 0; v < 256; v++) {
+        if (lowSide ? v <= threshold : v > threshold) {
+          acc += hist[v];
+          if (acc >= target) return v;
+        }
+      }
+      return lowSide ? 0 : 255;
+    }
+    var bgLevel = sideMedian(!bgBright);
+    var fgLevel = sideMedian(bgBright);
+    var denom = fgLevel - bgLevel;
+    if (Math.abs(denom) < 24) denom = denom < 0 ? -24 : 24;
+    var ink = new Float32Array(n);
+    var bin = new Uint8Array(n);
+    for (i = 0; i < n; i++) {
+      var val = (lum[i] - bgLevel) / denom;
+      if (val < 0) val = 0; else if (val > 1) val = 1;
+      ink[i] = val;
+      bin[i] = val > 0.42 ? 1 : 0;
+    }
+    return { ink: ink, bin: bin, w: w, h: h };
+  }
+
+  function computeGroups(pd) {
+    var w = pd.w, h = pd.h;
+    if (w < 24 || h < 8) return null;
+    var bin = new Uint8Array(pd.bin);
+    var row = new Int32Array(h);
+    var x, y, i;
+    for (y = 0; y < h; y++) {
+      var off = y * w;
+      var count = 0;
+      for (x = 0; x < w; x++) if (bin[off + x]) count++;
+      row[y] = count;
+    }
+    var zeroed = [];
+    for (y = 0; y < h; y++) {
+      if (row[y] > w * 0.82) { zeroed.push(y); row[y] = 0; }
+    }
+    for (i = 0; i < zeroed.length; i++) {
+      y = zeroed[i];
+      var zoff = y * w;
+      for (x = 0; x < w; x++) bin[zoff + x] = 0;
+    }
+    // 手动/紧贴车牌的框选常把车牌左右边框一起框进来。贯穿几乎整个图像高度的竖框线
+    // 会被当成字符，进而把 8 位新能源车牌错误合并成 7 位；先剔除这些竖线。
+    var tallCount = new Int32Array(w);
+    for (y = 0; y < h; y++) {
+      var voff = y * w;
+      for (x = 0; x < w; x++) if (bin[voff + x]) tallCount[x]++;
+    }
+    for (x = 0; x < w; x++) {
+      if (tallCount[x] > h * 0.8) {
+        for (y = 0; y < h; y++) bin[y * w + x] = 0;
+      }
+    }
+    for (y = 0; y < h; y++) {
+      var roff = y * w;
+      var rcount = 0;
+      for (x = 0; x < w; x++) if (bin[roff + x]) rcount++;
+      row[y] = rcount;
+    }
+    var maxRow = 0;
+    for (y = 0; y < h; y++) if (row[y] > maxRow) maxRow = row[y];
+    if (!maxRow) return null;
+    var rowThr = Math.max(1, Math.min(Math.round(w * 0.02), Math.round(maxRow * 0.10)));
+    var rowGap = Math.max(2, Math.round(h * 0.025));
+    var runs = [];
+    var runStart = -1, lastRow = -1;
+    for (y = 0; y < h; y++) {
+      if (row[y] >= rowThr) {
+        if (runStart < 0) runStart = y;
+        lastRow = y;
+      } else if (runStart >= 0) {
+        if (y - lastRow > rowGap) {
+          runs.push({ y0: runStart, y1: lastRow });
+          runStart = -1;
+        }
+      }
+    }
+    if (runStart >= 0) runs.push({ y0: runStart, y1: lastRow });
+    if (!runs.length) return null;
+    var bestRun = runs[0], bestMass = -1;
+    for (i = 0; i < runs.length; i++) {
+      var mass = 0;
+      for (y = runs[i].y0; y <= runs[i].y1; y++) mass += row[y];
+      if (mass > bestMass) { bestMass = mass; bestRun = runs[i]; }
+    }
+    var bandY0 = Math.max(0, bestRun.y0 - 2);
+    var bandY1 = Math.min(h - 1, bestRun.y1 + 2);
+    var bandH = bandY1 - bandY0 + 1;
+    if (bandH < 4) return null;
+    var col = new Int32Array(w);
+    for (y = bandY0; y <= bandY1; y++) {
+      var boff = y * w;
+      for (x = 0; x < w; x++) if (bin[boff + x]) col[x]++;
+    }
+    // 手动框选可能把车牌左右白边/黑边一起框进来：去掉靠近裁切边缘、贯穿整个字高的竖框线。
+    var edge = Math.max(2, Math.round(w * 0.02));
+    function clearEdgeColumn(px) {
+      if (col[px] <= bandH * 0.7) return;
+      for (var yy = bandY0; yy <= bandY1; yy++) bin[yy * w + px] = 0;
+      col[px] = 0;
+    }
+    for (x = 0; x < edge && x < w; x++) clearEdgeColumn(x);
+    for (x = Math.max(0, w - edge); x < w; x++) clearEdgeColumn(x);
+
+    var colThr = Math.max(1, Math.round(bandH * 0.035));
+    var colGap = Math.max(1, Math.round(bandH * 0.04));
+    var raw = [];
+    var gs = -1, ge = -1, gap = 0;
+    for (x = 0; x < w; x++) {
+      if (col[x] >= colThr) {
+        if (gs < 0) gs = x;
+        ge = x;
+        gap = 0;
+      } else if (gs >= 0) {
+        gap++;
+        if (gap > colGap) { raw.push({ x0: gs, x1: ge }); gs = -1; }
+      }
+    }
+    if (gs >= 0) raw.push({ x0: gs, x1: ge });
+    if (!raw.length) return null;
+    var groups = [];
+    var minWidth = Math.max(2, Math.round(bandH * 0.045));
+    for (i = 0; i < raw.length; i++) {
+      var g = raw[i];
+      var gw = g.x1 - g.x0 + 1;
+      if (gw < minWidth) continue;
+      var gy0 = h, gy1 = -1, area = 0;
+      for (y = bandY0; y <= bandY1; y++) {
+        var goff = y * w;
+        for (x = g.x0; x <= g.x1; x++) {
+          if (bin[goff + x]) {
+            area++;
+            if (y < gy0) gy0 = y;
+            if (y > gy1) gy1 = y;
+          }
+        }
+      }
+      if (area <= 0) continue;
+      var gh = gy1 - gy0 + 1;
+      if (gh < bandH * 0.3 && gw < bandH * 0.35) continue;
+      if (area < bandH * bandH * 0.0025) continue;
+      groups.push({ x0: g.x0, x1: g.x1 });
+    }
+    if (!groups.length) return null;
+    return {
+      ink: pd.ink, bin: bin, w: w, h: h, col: col, bandH: bandH,
+      bandY0: bandY0, bandY1: bandY1, groups: groups
+    };
+  }
+
+  function fitGroups(cg, N) {
+    if (!cg || !cg.groups) return null;
+    var groups = cg.groups.map(function (g) { return { x0: g.x0, x1: g.x1 }; });
+    groups.sort(function (a, b) { return a.x0 - b.x0; });
+    while (groups.length > N) {
+      var bestI = -1, bestGap = Infinity;
+      for (var i = 0; i < groups.length - 1; i++) {
+        var gap = groups[i + 1].x0 - groups[i].x1 - 1;
+        if (gap < bestGap) { bestGap = gap; bestI = i; }
+      }
+      if (bestI < 0) break;
+      groups[bestI] = { x0: groups[bestI].x0, x1: groups[bestI + 1].x1 };
+      groups.splice(bestI + 1, 1);
+    }
+    while (groups.length < N) {
+      var widest = -1, wideW = -1;
+      for (var j = 0; j < groups.length; j++) {
+        var gwidth = groups[j].x1 - groups[j].x0 + 1;
+        if (gwidth > wideW) { wideW = gwidth; widest = j; }
+      }
+      if (widest < 0) return null;
+      var g = groups[widest];
+      var width = g.x1 - g.x0 + 1;
+      var minPart = Math.max(2, Math.round(cg.bandH * 0.08));
+      if (width < minPart * 2 + 1) return null;
+      var vLo = g.x0 + Math.round(width * 0.2);
+      var vHi = g.x1 - Math.round(width * 0.2);
+      if (vHi - vLo < 2) { vLo = g.x0 + minPart - 1; vHi = g.x1 - minPart; }
+      var bestS = -1, bestSum = Infinity;
+      for (var s = vLo; s <= vHi; s++) {
+        if (s < 0 || s >= cg.w) continue;
+        if (s - g.x0 + 1 < minPart || g.x1 - s < minPart) continue;
+        var sum = cg.col[s] || 0;
+        if (s - 1 >= 0) sum += cg.col[s - 1];
+        if (s + 1 < cg.w) sum += cg.col[s + 1];
+        if (sum < bestSum) { bestSum = sum; bestS = s; }
+      }
+      if (bestS < 0) return null;
+      groups.splice(widest, 1, { x0: g.x0, x1: bestS }, { x0: bestS + 1, x1: g.x1 });
+    }
+    if (groups.length !== N) return null;
+    return groups;
+  }
+
+  function boxesFromGroups(cg, groups) {
+    var boxes = [];
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      var x0 = Math.max(0, g.x0);
+      var x1 = Math.min(cg.w - 1, g.x1);
+      var gy0 = cg.h, gy1 = -1;
+      for (var y = cg.bandY0; y <= cg.bandY1; y++) {
+        var off = y * cg.w;
+        for (var x = x0; x <= x1; x++) {
+          if (cg.bin[off + x]) {
+            if (y < gy0) gy0 = y;
+            if (y > gy1) gy1 = y;
+          }
+        }
+      }
+      if (gy1 < 0) return null;
+      boxes.push({ x0: x0, y0: gy0, x1: x1, y1: gy1 });
+    }
+    return boxes;
+  }
+
+  // ---------------------------------------------------------------------
+  // 特征与分类
+  // ---------------------------------------------------------------------
+
+  function featureFromInk(ink, w, h, x0, y0, x1, y1) {
+    x0 = Math.max(0, Math.floor(x0));
+    y0 = Math.max(0, Math.floor(y0));
+    x1 = Math.min(w - 1, Math.ceil(x1));
+    y1 = Math.min(h - 1, Math.ceil(y1));
+    var rw = x1 - x0 + 1;
+    var rh = y1 - y0 + 1;
+    if (rw < 2 || rh < 2) return null;
+    var sample = new Float32Array(FD);
+    for (var fy = 0; fy < FS; fy++) {
+      var sy = y0 + ((fy + 0.5) * rh / FS) - 0.5;
+      var iy = Math.floor(sy);
+      var ty = sy - iy;
+      var iy0 = clamp(iy, y0, y1);
+      var iy1 = clamp(iy + 1, y0, y1);
+      for (var fx = 0; fx < FS; fx++) {
+        var sx = x0 + ((fx + 0.5) * rw / FS) - 0.5;
+        var ix = Math.floor(sx);
+        var tx = sx - ix;
+        var ix0 = clamp(ix, x0, x1);
+        var ix1 = clamp(ix + 1, x0, x1);
+        var v00 = ink[iy0 * w + ix0];
+        var v10 = ink[iy0 * w + ix1];
+        var v01 = ink[iy1 * w + ix0];
+        var v11 = ink[iy1 * w + ix1];
+        sample[fy * FS + fx] = (v00 * (1 - tx) + v10 * tx) * (1 - ty) +
+          (v01 * (1 - tx) + v11 * tx) * ty;
+      }
+    }
+    var blur = new Float32Array(FD);
+    for (var by = 0; by < FS; by++) {
+      for (var bx = 0; bx < FS; bx++) {
+        var s = 0;
+        for (var dy = -1; dy <= 1; dy++) {
+          var yy = by + dy;
+          if (yy < 0) yy = 0; else if (yy >= FS) yy = FS - 1;
+          for (var dx = -1; dx <= 1; dx++) {
+            var xx = bx + dx;
+            if (xx < 0) xx = 0; else if (xx >= FS) xx = FS - 1;
+            s += sample[yy * FS + xx] * (dx === 0 ? 2 : 1) * (dy === 0 ? 2 : 1);
+          }
+        }
+        blur[by * FS + bx] = s / 16;
+      }
+    }
+    var mean = 0;
+    for (var i = 0; i < FD; i++) mean += blur[i];
+    mean /= FD;
+    var out = new Float32Array(FD);
+    var norm = 0;
+    for (var j = 0; j < FD; j++) {
+      var v = blur[j] - mean;
+      out[j] = v;
+      norm += v * v;
+    }
+    norm = Math.sqrt(norm);
+    if (!isFinite(norm) || norm < 1e-6) return null;
+    for (var k = 0; k < FD; k++) out[k] /= norm;
+    return out;
+  }
+
+  function dot(a, b) {
+    var s = 0;
+    for (var i = 0; i < FD; i++) s += a[i] * b[i];
+    return s;
+  }
+
+  function sigmoid(x) {
+    return 1 / (1 + Math.exp(-x));
+  }
+
+  function classifyFeature(feat) {
+    if (!feat) return null;
+    var bestUser = Object.create(null);
+    var bestSynth = Object.create(null);
+    var i, s;
+    for (i = 0; i < state.userSamples.length; i++) {
+      var us = state.userSamples[i];
+      var usSim = dot(feat, us.feature);
+      if (bestUser[us.label] === undefined || usSim > bestUser[us.label]) {
+        bestUser[us.label] = usSim;
+      }
+    }
+    var templates = state.templates || [];
+    for (i = 0; i < templates.length; i++) {
+      var tp = templates[i];
+      var tpSim = dot(feat, tp.feature);
+      if (bestSynth[tp.label] === undefined || tpSim > bestSynth[tp.label]) {
+        bestSynth[tp.label] = tpSim;
+      }
+    }
+    var labels = Object.create(null);
+    var k;
+    for (k in bestUser) labels[k] = 1;
+    for (k in bestSynth) labels[k] = 1;
+    var bestLabel = null;
+    var bestScore = -Infinity;
+    var second = -Infinity;
+    for (k in labels) {
+      var userScore = bestUser[k] === undefined ? -Infinity : bestUser[k];
+      var synthScore = bestSynth[k] === undefined ? -Infinity : bestSynth[k] - 0.015;
+      s = Math.max(userScore, synthScore);
+      if (s > bestScore) {
+        second = bestScore;
+        bestScore = s;
+        bestLabel = k;
+      } else if (s > second) {
+        second = s;
+      }
+    }
+    if (bestLabel === null) return null;
+    if (!isFinite(second)) second = 0;
+    var q = sigmoid((bestScore - 0.5) * 9);
+    var m = sigmoid((bestScore - second - 0.03) * 12);
+    var conf = clamp(q * m, 0.01, 0.99);
+    return { label: bestLabel, confidence: conf, score: bestScore };
+  }
+
+  function classifyGroups(cg, N) {
+    var groups = fitGroups(cg, N);
+    if (!groups) return null;
+    var boxes = boxesFromGroups(cg, groups);
+    if (!boxes) return null;
+    var chars = [];
+    var total = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      var feat = featureFromInk(cg.ink, cg.w, cg.h, b.x0, b.y0, b.x1, b.y1);
+      if (!feat) return null;
+      var c = classifyFeature(feat);
+      if (!c) return null;
+      chars.push(c);
+      total += c.confidence;
+    }
+    var text = '';
+    for (var j = 0; j < chars.length; j++) text += chars[j].label;
+    return { text: text, chars: chars, confidence: total / chars.length, length: chars.length };
+  }
+
+  function recognizePlate(cg) {
+    if (!cg) return null;
+    var natural = cg.groups.length;
+    var lengths = [7, 8];
+    var best = null;
+    for (var i = 0; i < lengths.length; i++) {
+      var N = lengths[i];
+      var result = classifyGroups(cg, N);
+      if (!result) continue;
+      var rank = result.confidence + (natural === N ? 0.02 : 0);
+      if (!best || rank > best.rank) {
+        result.rank = rank;
+        best = result;
+      }
+    }
+    return best;
+  }
+
+  function analyzeCrop(work, box) {
+    var x = Math.round(box.x);
+    var y = Math.round(box.y);
+    var w = Math.round(box.w);
+    var h = Math.round(box.h);
+    if (!isFinite(x) || !isFinite(y) || !isFinite(w) || !isFinite(h)) return null;
+    var x0 = clamp(x, 0, work.width - 1);
+    var y0 = clamp(y, 0, work.height - 1);
+    var x1 = clamp(x + w, x0 + 1, work.width);
+    var y1 = clamp(y + h, y0 + 1, work.height);
+    w = x1 - x0;
+    h = y1 - y0;
+    if (w < 32 || h < 10) return null;
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(work, x0, y0, w, h, 0, 0, w, h);
+    var data = ctx.getImageData(0, 0, w, h);
+    var pd = buildInkMap(data.data, w, h);
+    pd.canvas = canvas;
+    return pd;
+  }
+
+  // ---------------------------------------------------------------------
+  // 内置字形模板
+  // ---------------------------------------------------------------------
+
+  function fontsForChar(ch) {
+    if (ch.codePointAt(0) > 255) {
+      return [
+        '700 ' + TEMPLATE_FONT_SIZE + 'px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "SimHei", sans-serif',
+        '400 ' + TEMPLATE_FONT_SIZE + 'px SimHei, "Heiti SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif',
+        '400 ' + TEMPLATE_FONT_SIZE + 'px SimSun, "Songti SC", "Noto Serif CJK SC", serif',
+        '400 ' + TEMPLATE_FONT_SIZE + 'px KaiTi, "Kaiti SC", "STKaiti", "Microsoft YaHei", serif'
+      ];
+    }
+    return [
+      '700 ' + TEMPLATE_FONT_SIZE + 'px Arial, Helvetica, sans-serif',
+      '400 ' + TEMPLATE_FONT_SIZE + 'px Arial, Helvetica, sans-serif',
+      '700 ' + TEMPLATE_FONT_SIZE + 'px "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif',
+      '400 ' + TEMPLATE_FONT_SIZE + 'px "DIN Alternate", "Arial Narrow", "Microsoft YaHei", sans-serif',
+      '400 ' + TEMPLATE_FONT_SIZE + 'px SimHei, "Heiti SC", "Microsoft YaHei", sans-serif'
+    ];
+  }
+
+  function ensureTemplates() {
+    if (state.templates) return Promise.resolve(state.templates);
+    if (state.templatePromise) return state.templatePromise;
+    var promise = (async function () {
+      var list = [];
+      var canvas = document.createElement('canvas');
+      canvas.width = TEMPLATE_SIZE;
+      canvas.height = TEMPLATE_SIZE;
+      var ctx = canvas.getContext('2d', { willReadFrequently: true });
+      var angles = [0, -3, 3];
+      for (var ci = 0; ci < SYNTH_CHARS.length; ci++) {
+        var ch = SYNTH_CHARS[ci];
+        var fonts = fontsForChar(ch);
+        for (var ai = 0; ai < angles.length; ai++) {
+          for (var fi = 0; fi < fonts.length; fi++) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, TEMPLATE_SIZE, TEMPLATE_SIZE);
+            ctx.fillStyle = '#fff';
+            ctx.font = fonts[fi];
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.save();
+            ctx.translate(TEMPLATE_SIZE / 2, TEMPLATE_SIZE / 2);
+            ctx.rotate(angles[ai] * Math.PI / 180);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+            var img = ctx.getImageData(0, 0, TEMPLATE_SIZE, TEMPLATE_SIZE).data;
+            var lum = new Float32Array(TEMPLATE_SIZE * TEMPLATE_SIZE);
+            var minx = TEMPLATE_SIZE, miny = TEMPLATE_SIZE, maxx = -1, maxy = -1;
+            for (var p = 0, q = 0; p < lum.length; p++, q += 4) {
+              var val = (img[q] * 0.299 + img[q + 1] * 0.587 + img[q + 2] * 0.114) / 255;
+              lum[p] = val;
+              if (val > 0.15) {
+                var px = p % TEMPLATE_SIZE;
+                var py = (p / TEMPLATE_SIZE) | 0;
+                if (px < minx) minx = px;
+                if (px > maxx) maxx = px;
+                if (py < miny) miny = py;
+                if (py > maxy) maxy = py;
+              }
+            }
+            if (maxx < 0) continue;
+            var feat = featureFromInk(lum, TEMPLATE_SIZE, TEMPLATE_SIZE, minx, miny, maxx, maxy);
+            if (feat) list.push({ label: ch, feature: feat });
+          }
+        }
+        if (ci % 6 === 5) await nextTick();
+      }
+      if (!list.length) throw new Error('内置字形模板生成失败，请刷新页面重试。');
+      state.templates = list;
+      ui.templateCount.textContent = String(list.length);
+      return list;
+    })();
+    state.templatePromise = promise;
+    promise.catch(function () { state.templatePromise = null; });
+    return promise;
+  }
+
+  // ---------------------------------------------------------------------
+  // IndexedDB 持久化
+  // ---------------------------------------------------------------------
+
+  function openDatabase() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('IndexedDB 不可用')); return; }
+      var req;
+      try { req = window.indexedDB.open(DB_NAME, DB_VERSION); }
+      catch (err) { reject(err); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains('records')) {
+          db.createObjectStore('records', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('samples')) {
+          var store = db.createObjectStore('samples', { keyPath: 'id', autoIncrement: true });
+          store.createIndex('recordId', 'recordId', { unique: false });
+        }
+      };
+      req.onsuccess = function () {
+        var db = req.result;
+        db.onversionchange = function () { db.close(); };
+        resolve(db);
+      };
+      req.onerror = function () { reject(req.error || new Error('打开浏览器存储失败')); };
+      req.onblocked = function () { reject(new Error('浏览器存储被占用')); };
+    });
+  }
+
+  function idbGetAll(db, storeName) {
+    return new Promise(function (resolve, reject) {
+      var tx = db.transaction(storeName, 'readonly');
+      var req = tx.objectStore(storeName).getAll();
+      req.onsuccess = function () { resolve(req.result || []); };
+      req.onerror = function () { reject(req.error || new Error('读取训练数据失败')); };
+      tx.onabort = function () { reject(tx.error || new Error('读取训练数据被中止')); };
+    });
+  }
+
+  function idbWriteRecord(db, record, samples) {
+    return new Promise(function (resolve, reject) {
+      var tx;
+      try { tx = db.transaction(['records', 'samples'], 'readwrite'); }
+      catch (err) { reject(err); return; }
+      try {
+        tx.objectStore('records').put(record);
+        var store = tx.objectStore('samples');
+        for (var i = 0; i < samples.length; i++) {
+          store.add({
+            label: samples[i].label,
+            feature: samples[i].feature,
+            recordId: samples[i].recordId,
+            source: 'user'
+          });
+        }
+      } catch (err) { reject(err); return; }
+      tx.oncomplete = function () { resolve(); };
+      tx.onerror = function () { reject(tx.error || new Error('保存训练数据失败')); };
+      tx.onabort = function () { reject(tx.error || new Error('保存训练数据被中止')); };
+    });
+  }
+
+  function idbDeleteRecord(db, recordId) {
+    return new Promise(function (resolve, reject) {
+      var tx;
+      try { tx = db.transaction(['records', 'samples'], 'readwrite'); }
+      catch (err) { reject(err); return; }
+      try {
+        tx.objectStore('records').delete(recordId);
+        var index = tx.objectStore('samples').index('recordId');
+        var req = index.openCursor(IDBKeyRange.only(recordId));
+        req.onsuccess = function () {
+          var cursor = req.result;
+          if (cursor) { cursor.delete(); cursor.continue(); }
+        };
+      } catch (err) { reject(err); return; }
+      tx.oncomplete = function () { resolve(); };
+      tx.onerror = function () { reject(tx.error || new Error('删除训练记录失败')); };
+      tx.onabort = function () { reject(tx.error || new Error('删除训练记录被中止')); };
+    });
+  }
+
+  function idbClear(db) {
+    return new Promise(function (resolve, reject) {
+      var tx;
+      try { tx = db.transaction(['records', 'samples'], 'readwrite'); }
+      catch (err) { reject(err); return; }
+      tx.objectStore('records').clear();
+      tx.objectStore('samples').clear();
+      tx.oncomplete = function () { resolve(); };
+      tx.onerror = function () { reject(tx.error || new Error('清空训练记录失败')); };
+      tx.onabort = function () { reject(tx.error || new Error('清空训练记录被中止')); };
+    });
+  }
+
+  async function persistRecord(record, samples) {
+    await state.storageReady;
+    if (!state.db) {
+      showStorageWarning();
+      return false;
+    }
+    try {
+      await idbWriteRecord(state.db, record, samples);
+      return true;
+    } catch (err) {
+      console.warn('plate model: save failed', err);
+      showStorageWarning();
+      return false;
+    }
+  }
+
+  async function initStorage() {
+    var db = null;
+    try {
+      db = await openDatabase();
+      var rawRecords = await idbGetAll(db, 'records');
+      var rawSamples = await idbGetAll(db, 'samples');
+      var records = [];
+      var ids = Object.create(null);
+      for (var i = 0; i < rawRecords.length; i++) {
+        var raw = rawRecords[i];
+        if (!raw || typeof raw.id !== 'string' || typeof raw.label !== 'string' ||
+          typeof raw.image !== 'string' || raw.image.indexOf('data:image/') !== 0 ||
+          !isFinite(raw.createdAt)) continue;
+        var label = normalizeLabel(raw.label);
+        if (!isValidLabel(label)) continue;
+        var rec = {
+          id: raw.id,
+          label: label,
+          createdAt: Number(raw.createdAt),
+          image: raw.image,
+          sampleCount: raw.sampleCount || Array.from(label).length
+        };
+        records.push(rec);
+        ids[rec.id] = 1;
+      }
+      records.sort(function (a, b) { return b.createdAt - a.createdAt; });
+      var samples = [];
+      for (var j = 0; j < rawSamples.length; j++) {
+        var rs = rawSamples[j];
+        if (!rs || !ids[rs.recordId] || typeof rs.label !== 'string' || !rs.feature ||
+          rs.feature.length !== FD) continue;
+        var feat = new Float32Array(FD);
+        for (var k = 0; k < FD; k++) {
+          var num = Number(rs.feature[k]);
+          feat[k] = isFinite(num) ? num : 0;
+        }
+        samples.push({ label: rs.label, feature: feat, recordId: rs.recordId });
+      }
+      state.db = db;
+      state.records = records;
+      state.userSamples = samples;
+      state.storageOK = true;
+      ui.storageWarning.hidden = true;
+    } catch (err) {
+      console.warn('plate model: storage unavailable', err);
+      state.db = null;
+      state.records = [];
+      state.userSamples = [];
+      showStorageWarning();
+    }
+    renderRecords();
+    updateButtons();
+  }
+
+  // ---------------------------------------------------------------------
+  // 列表、结果与界面
+  // ---------------------------------------------------------------------
+
+  function updateStats() {
+    ui.recordCount.textContent = String(state.records.length);
+    ui.sampleCount.textContent = String(state.userSamples.length);
+    ui.empty.hidden = state.records.length > 0;
+    ui.exportBtn.disabled = state.records.length === 0 || state.trainingBusy;
+    ui.clearAll.disabled = state.records.length === 0 || state.trainingBusy;
+  }
+
+  function updateButtons() {
+    var locked = state.loading || state.busy || state.trainingBusy;
+    ui.file.disabled = locked;
+    ui.recognize.disabled = !state.srcImage || locked;
+    ui.train.disabled = !state.srcImage || locked;
+    ui.clearCrop.disabled = !state.manualBox || locked;
+    ui.importInput.disabled = locked;
+    updateStats();
+  }
+
+  function renderRecords() {
+    ui.records.textContent = '';
+    for (var i = 0; i < state.records.length; i++) {
+      (function (rec) {
+        var row = document.createElement('div');
+        row.className = 'plate-record';
+        var img = document.createElement('img');
+        img.src = rec.image;
+        img.alt = '训练样本：' + rec.label;
+        img.loading = 'lazy';
+        var body = document.createElement('div');
+        body.className = 'plate-record-body';
+        var title = document.createElement('b');
+        title.textContent = rec.label;
+        var meta = document.createElement('span');
+        var sampleCount = rec.sampleCount || Array.from(rec.label).length;
+        meta.textContent = formatTime(rec.createdAt) + ' · 记录了 ' + sampleCount + ' 个字符样本';
+        body.appendChild(title);
+        body.appendChild(meta);
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'plate-btn danger';
+        del.textContent = '删除';
+        del.setAttribute('aria-label', '删除训练记录 ' + rec.label);
+        del.addEventListener('click', function () { deleteRecord(rec.id); });
+        row.appendChild(img);
+        row.appendChild(body);
+        row.appendChild(del);
+        ui.records.appendChild(row);
+      })(state.records[i]);
+    }
+    updateStats();
+  }
+
+  function hideResult() {
+    state.lastResult = null;
+    ui.result.hidden = true;
+    ui.resultText.textContent = '';
+    ui.charList.textContent = '';
+    ui.resultNote.hidden = true;
+    ui.resultNote.textContent = '';
+  }
+
+  function showResult(result, note) {
+    if (!result) { hideResult(); return; }
+    state.lastResult = result;
+    ui.resultMeta.textContent = result.length + ' 位 · 平均置信度 ' + Math.round(result.confidence * 100) + '%';
+    ui.resultText.textContent = result.text;
+    ui.charList.textContent = '';
+    var low = false;
+    for (var i = 0; i < result.chars.length; i++) {
+      var c = result.chars[i];
+      if (c.confidence < LOW_CONFIDENCE) low = true;
+      var chip = document.createElement('span');
+      chip.className = 'plate-char' + (c.confidence < LOW_CONFIDENCE ? ' is-low' : '');
+      var b = document.createElement('b');
+      b.textContent = c.label;
+      var s = document.createElement('span');
+      s.textContent = Math.round(c.confidence * 100) + '%';
+      chip.appendChild(b);
+      chip.appendChild(s);
+      ui.charList.appendChild(chip);
+    }
+    if (note) {
+      ui.resultNote.textContent = note;
+      ui.resultNote.hidden = false;
+    } else if (low) {
+      ui.resultNote.textContent = '有字符置信度较低，建议人工核对后再使用；确认无误可把它加入训练。';
+      ui.resultNote.hidden = false;
+    } else {
+      ui.resultNote.textContent = '';
+      ui.resultNote.hidden = true;
+    }
+    ui.copy.textContent = '复制车牌号';
+    ui.result.hidden = false;
+  }
+
+  function showOverlay(nb) {
+    if (!nb) { ui.selection.hidden = true; return; }
+    var x = clamp(nb.x, 0, 1);
+    var y = clamp(nb.y, 0, 1);
+    var w = clamp(nb.w, 0, 1 - x);
+    var h = clamp(nb.h, 0, 1 - y);
+    ui.selection.hidden = false;
+    ui.selection.style.left = (x * 100).toFixed(4) + '%';
+    ui.selection.style.top = (y * 100).toFixed(4) + '%';
+    ui.selection.style.width = (w * 100).toFixed(4) + '%';
+    ui.selection.style.height = (h * 100).toFixed(4) + '%';
+  }
+
+  function showWorkBoxOverlay(box) {
+    if (!box || !state.workCanvas) { ui.selection.hidden = true; return; }
+    var w = state.workCanvas.width;
+    var h = state.workCanvas.height;
+    showOverlay({ x: box.x / w, y: box.y / h, w: box.w / w, h: box.h / h });
+  }
+
+  function restoreOverlay() {
+    if (state.manualBox) { showOverlay(state.manualBox); return; }
+    if (state.autoBox) { showWorkBoxOverlay(state.autoBox); return; }
+    ui.selection.hidden = true;
+  }
+
+  function resolveBox(allowAuto) {
+    if (state.manualBox) {
+      var nb = state.manualBox;
+      var w = state.workCanvas.width;
+      var h = state.workCanvas.height;
+      return { box: { x: nb.x * w, y: nb.y * h, w: nb.w * w, h: nb.h * h }, source: 'manual' };
+    }
+    if (state.autoBox) return { box: state.autoBox, source: 'auto' };
+    if (allowAuto) {
+      var found = detectPlateBox(state.workCanvas);
+      if (found) {
+        state.autoBox = found;
+        return { box: found, source: 'auto' };
+      }
+    }
+    return null;
+  }
+
+  async function recognizeCurrent() {
+    if (!state.srcImage || !state.workCanvas) {
+      showError('请先选择一张车牌照片。');
+      return;
+    }
+    if (state.loading || state.busy || state.trainingBusy) return;
+    var job = ++state.job;
+    state.busy = true;
+    updateButtons();
+    clearError();
+    setStatus(state.templates ? '正在定位车牌区域…' : '正在加载内置字形模板…');
+    try {
+      await ensureTemplates();
+      if (job !== state.job) return;
+      await nextTick();
+      if (job !== state.job) return;
+      var source = resolveBox(true);
+      if (!source) {
+        setStatus('');
+        hideResult();
+        showError('没有自动检测到车牌区域。请在照片上拖动框选车牌（尽量只框住车牌），然后点击“重新识别”。');
+        return;
+      }
+      showWorkBoxOverlay(source.box);
+      setStatus('正在切分并识别字符…');
+      await nextTick();
+      if (job !== state.job) return;
+      var pd = analyzeCrop(state.workCanvas, source.box);
+      var cg = pd ? computeGroups(pd) : null;
+      var result = cg ? recognizePlate(cg) : null;
+      if (job !== state.job) return;
+      setStatus('');
+      if (!result) {
+        hideResult();
+        showError('检测到了车牌区域，但无法切分出可识别字符。请在照片上拖动收紧框选，让车牌占满框选区域后重试。');
+        return;
+      }
+      showResult(result, null);
+      if (!state.labelTouched) ui.trainLabel.value = result.text;
+    } catch (err) {
+      if (job !== state.job) return;
+      setStatus('');
+      hideResult();
+      showError(err && err.message ? err.message : '识别失败，请重试。');
+    } finally {
+      if (job === state.job) {
+        state.busy = false;
+        updateButtons();
+      }
+    }
+  }
+
+  async function handleFile(file) {
+    if (!file || state.loading || state.busy || state.trainingBusy) return;
+    if (file.type && !/^image\//.test(file.type)) {
+      showError('请选择图片文件（JPG、PNG 等）。');
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      showError('图片太大（超过 25 MB），请换一张。');
+      return;
+    }
+    state.loading = true;
+    updateButtons();
+    clearError();
+    setStatus('正在读取照片…');
+    try {
+      var loaded = await loadImageFile(file);
+      if (!loaded.img.naturalWidth || !loaded.img.naturalHeight) throw new Error('图片尺寸无效。');
+      var work;
+      try { work = makeWorkCanvas(loaded.img); }
+      catch (err) { URL.revokeObjectURL(loaded.url); throw err; }
+      if (state.srcUrl) URL.revokeObjectURL(state.srcUrl);
+      state.srcImage = loaded.img;
+      state.srcUrl = loaded.url;
+      state.workCanvas = work;
+      state.manualBox = null;
+      state.autoBox = null;
+      state.lastResult = null;
+      state.labelTouched = false;
+      state.drag = null;
+      ui.image.src = loaded.url;
+      ui.stage.hidden = false;
+      ui.cropHint.hidden = false;
+      ui.selection.hidden = true;
+      ui.trainLabel.value = '';
+      setTrainMessage('');
+      hideResult();
+      clearError();
+      setStatus('');
+      state.loading = false;
+      await recognizeCurrent();
+    } catch (err) {
+      state.loading = false;
+      setStatus('');
+      showError(err && err.message ? err.message : '图片读取失败。');
+      updateButtons();
+    }
+  }
+
+  function dragBox(d) {
+    return {
+      x: Math.min(d.x0, d.x1),
+      y: Math.min(d.y0, d.y1),
+      w: Math.abs(d.x1 - d.x0),
+      h: Math.abs(d.y1 - d.y0)
+    };
+  }
+
+  function stagePoint(evt) {
+    var rect = ui.stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    return {
+      x: clamp((evt.clientX - rect.left) / rect.width, 0, 1),
+      y: clamp((evt.clientY - rect.top) / rect.height, 0, 1)
+    };
+  }
+
+  function onPointerDown(evt) {
+    if (!state.srcImage || !state.workCanvas || state.loading || state.busy || state.trainingBusy) return;
+    if (evt.pointerType === 'mouse' && evt.button !== 0) return;
+    var p = stagePoint(evt);
+    if (!p) return;
+    state.drag = { id: evt.pointerId, x0: p.x, y0: p.y, x1: p.x, y1: p.y, moved: false };
+    try { ui.stage.setPointerCapture(evt.pointerId); } catch (err) {}
+    evt.preventDefault();
+  }
+
+  function onPointerMove(evt) {
+    var d = state.drag;
+    if (!d || d.id !== evt.pointerId) return;
+    var p = stagePoint(evt);
+    if (!p) return;
+    d.x1 = p.x;
+    d.y1 = p.y;
+    if (Math.abs(d.x1 - d.x0) > 0.006 || Math.abs(d.y1 - d.y0) > 0.006) d.moved = true;
+    if (d.moved) showOverlay(dragBox(d));
+    evt.preventDefault();
+  }
+
+  function onPointerUp(evt, cancelled) {
+    var d = state.drag;
+    if (!d || d.id !== evt.pointerId) return;
+    state.drag = null;
+    try { ui.stage.releasePointerCapture(evt.pointerId); } catch (err) {}
+    if (cancelled) { restoreOverlay(); return; }
+    var box = dragBox(d);
+    if (!d.moved || box.w < 0.03 || box.h < 0.02) {
+      restoreOverlay();
+      if (d.moved) showError('框选区域太小，请在照片上拖动框住整个车牌。');
+      return;
+    }
+    state.manualBox = box;
+    hideResult();
+    clearError();
+    showOverlay(box);
+    setStatus('已手动框选车牌区域，点击“重新识别”后使用这个范围。');
+    updateButtons();
+  }
+
+  function handleClearCrop() {
+    if (!state.manualBox || state.loading || state.busy || state.trainingBusy) return;
+    state.manualBox = null;
+    if (state.autoBox) showWorkBoxOverlay(state.autoBox);
+    else ui.selection.hidden = true;
+    hideResult();
+    clearError();
+    setStatus('已清除手动框选；点击“重新识别”将自动定位车牌。');
+    updateButtons();
+  }
+
+  async function handleTrainSubmit(evt) {
+    if (evt) evt.preventDefault();
+    if (state.trainingBusy) return;
+    if (!state.srcImage || !state.workCanvas) {
+      setTrainMessage('请先选择车牌照片。', true);
+      return;
+    }
+    if (state.busy || state.loading) {
+      setTrainMessage('正在识别中，请稍候…', true);
+      return;
+    }
+    var label = normalizeLabel(ui.trainLabel.value);
+    ui.trainLabel.value = label;
+    if (!isValidLabel(label)) {
+      setTrainMessage('请输入 7 位普通车牌或 8 位新能源车牌，只含汉字、字母和数字。', true);
+      ui.trainLabel.focus();
+      return;
+    }
+    state.trainingBusy = true;
+    updateButtons();
+    setTrainMessage('正在提取字符样本…');
+    clearError();
+    try {
+      var source = resolveBox(true);
+      if (!source) throw new Error('无法定位车牌区域。请先在照片上拖动框选车牌，再加入训练。');
+      showWorkBoxOverlay(source.box);
+      await nextTick();
+      var crop = analyzeCrop(state.workCanvas, source.box);
+      if (!crop) throw new Error('车牌区域太小，无法切分字符。请换一张更清晰的照片，或重新框选得大一些。');
+      var cg = computeGroups(crop);
+      var chars = Array.from(label);
+      if (!cg) throw new Error('无法把车牌切分成 ' + chars.length + ' 个字符。请确认照片中的车牌清晰、完整，或重新手动框选。');
+      var groups = fitGroups(cg, chars.length);
+      if (!groups) throw new Error('无法把车牌切分成 ' + chars.length + ' 个字符。请确认照片中的车牌清晰、完整，或重新手动框选。');
+      var boxes = boxesFromGroups(cg, groups);
+      if (!boxes) throw new Error('无法计算字符位置，请重新框选。');
+      var features = [];
+      for (var i = 0; i < boxes.length; i++) {
+        var feat = featureFromInk(cg.ink, cg.w, cg.h, boxes[i].x0, boxes[i].y0, boxes[i].x1, boxes[i].y1);
+        if (!feat) throw new Error('字符特征提取失败，请重新框选。');
+        features.push(feat);
+      }
+      var id = makeId();
+      var record = {
+        id: id,
+        label: label,
+        createdAt: Date.now(),
+        image: crop.canvas.toDataURL('image/jpeg', 0.9),
+        sampleCount: chars.length
+      };
+      var samples = [];
+      for (var s = 0; s < features.length; s++) {
+        samples.push({ label: chars[s], feature: features[s], recordId: id, source: 'user' });
+      }
+      var saved = await persistRecord(record, samples);
+      state.records.unshift(record);
+      for (var u = 0; u < samples.length; u++) {
+        state.userSamples.push({ label: samples[u].label, feature: samples[u].feature, recordId: id });
+      }
+      renderRecords();
+      updateStats();
+      var result = classifyGroups(cg, chars.length);
+      if (result) showResult(result, '已用你的训练样本重新识别当前照片。');
+      setTrainMessage(saved
+        ? '已加入训练：' + chars.length + ' 个字符样本。'
+        : '已加入训练（本次会话）：' + chars.length + ' 个字符样本，浏览器存储不可用。', !saved);
+      setStatus('训练样本已更新。');
+    } catch (err) {
+      setTrainMessage(err && err.message ? err.message : '训练失败，请重试。', true);
+    } finally {
+      state.trainingBusy = false;
+      updateButtons();
+    }
+  }
+
+  async function deleteRecord(id) {
+    if (state.trainingBusy || state.loading || state.busy) return;
+    if (!window.confirm('删除这条训练记录吗？对应的字符样本也会一起删除。')) return;
+    state.trainingBusy = true;
+    updateButtons();
+    setTrainMessage('正在删除…');
+    try {
+      await state.storageReady;
+      var saveFailed = false;
+      if (state.db) {
+        try { await idbDeleteRecord(state.db, id); }
+        catch (err) { console.warn(err); saveFailed = true; showStorageWarning(); }
+      }
+      state.records = state.records.filter(function (r) { return r.id !== id; });
+      state.userSamples = state.userSamples.filter(function (s) { return s.recordId !== id; });
+      renderRecords();
+      updateStats();
+      hideResult();
+      setTrainMessage(saveFailed
+        ? '已从当前页面删除；浏览器存储删除失败，刷新后可能仍会出现。'
+        : '已删除训练记录。', saveFailed);
+      setStatus('训练样本已更新，点击“重新识别”可使用更新后的模型。');
+    } finally {
+      state.trainingBusy = false;
+      updateButtons();
+    }
+  }
+
+  async function handleClearAll() {
+    if (state.trainingBusy || state.loading || state.busy) return;
+    if (!state.records.length) return;
+    if (!window.confirm('清空全部训练记录和字符样本吗？内置字形模板不受影响。')) return;
+    state.trainingBusy = true;
+    updateButtons();
+    setTrainMessage('正在清空…');
+    try {
+      await state.storageReady;
+      var saveFailed = false;
+      if (state.db) {
+        try { await idbClear(state.db); }
+        catch (err) { console.warn(err); saveFailed = true; showStorageWarning(); }
+      }
+      state.records = [];
+      state.userSamples = [];
+      renderRecords();
+      updateStats();
+      hideResult();
+      setTrainMessage(saveFailed
+        ? '已清空当前页面；浏览器存储清空失败，刷新后可能仍有旧记录。'
+        : '已清空训练记录。', saveFailed);
+      setStatus('训练记录已清空，可点击“重新识别”使用内置模板。');
+    } finally {
+      state.trainingBusy = false;
+      updateButtons();
+    }
+  }
+
+  function handleExport() {
+    if (!state.records.length) {
+      setTrainMessage('还没有训练记录可导出。', true);
+      return;
+    }
+    var payload = {
+      app: 'plate-recognizer',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      records: state.records.map(function (r) {
+        return { id: r.id, label: r.label, createdAt: r.createdAt, image: r.image };
+      })
+    };
+    var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    var d = new Date();
+    link.href = url;
+    link.download = 'plate-training-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    setTrainMessage('已导出 ' + state.records.length + ' 条训练记录。');
+  }
+
+  function readFileText(file) {
+    if (file.text) return file.text();
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result)); };
+      reader.onerror = function () { reject(new Error('读取导入文件失败。')); };
+      reader.readAsText(file);
+    });
+  }
+
+  async function handleImport(input) {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    input.value = '';
+    if (state.trainingBusy || state.loading || state.busy) return;
+    if (file.size > 40 * 1024 * 1024) {
+      setTrainMessage('导入文件过大（超过 40 MB）。', true);
+      return;
+    }
+    state.trainingBusy = true;
+    updateButtons();
+    setTrainMessage('正在导入训练数据…');
+    clearError();
+    try {
+      await state.storageReady;
+      var text = await readFileText(file);
+      var parsed;
+      try { parsed = JSON.parse(text); }
+      catch (err) { throw new Error('不是有效的 JSON 文件。'); }
+      var arr = parsed && Array.isArray(parsed.records) ? parsed.records : (Array.isArray(parsed) ? parsed : null);
+      if (!arr) throw new Error('JSON 中没有 records 数组。');
+      if (arr.length > 500) throw new Error('一次最多导入 500 条训练记录。');
+      var keys = Object.create(null);
+      for (var i = 0; i < state.records.length; i++) {
+        var er = state.records[i];
+        keys[er.id] = 1;
+        keys['k|' + er.label + '|' + er.createdAt + '|' + er.image.length] = 1;
+      }
+      var added = 0, skipped = 0;
+      for (var n = 0; n < arr.length; n++) {
+        var raw = arr[n];
+        if (!raw || typeof raw !== 'object') { skipped++; continue; }
+        var label = normalizeLabel(raw.label);
+        var image = raw.image;
+        if (!isValidLabel(label) || typeof image !== 'string' || image.indexOf('data:image/') !== 0) {
+          skipped++;
+          continue;
+        }
+        var rawId = typeof raw.id === 'string' && raw.id ? raw.id : '';
+        if (rawId && keys[rawId]) { skipped++; continue; }
+        var createdAt = typeof raw.createdAt === 'number' && isFinite(raw.createdAt) ? raw.createdAt : Date.now();
+        var key = 'k|' + label + '|' + createdAt + '|' + image.length;
+        if (keys[key]) { skipped++; continue; }
+        try {
+          var img = await loadImageDataURL(image);
+          var work = makeWorkCanvas(img);
+          var pd = analyzeCrop(work, { x: 0, y: 0, w: work.width, h: work.height });
+          var cg = pd ? computeGroups(pd) : null;
+          var chars = Array.from(label);
+          if (!cg) throw new Error('无法切分字符');
+          var groups = fitGroups(cg, chars.length);
+          if (!groups) throw new Error('无法切分字符');
+          var boxes = boxesFromGroups(cg, groups);
+          if (!boxes) throw new Error('无法计算字符位置');
+          var features = [];
+          for (var b = 0; b < boxes.length; b++) {
+            var feat = featureFromInk(cg.ink, cg.w, cg.h, boxes[b].x0, boxes[b].y0, boxes[b].x1, boxes[b].y1);
+            if (!feat) throw new Error('特征提取失败');
+            features.push(feat);
+          }
+          var id = rawId || makeId();
+          while (keys[id]) id = makeId();
+          var record = { id: id, label: label, createdAt: createdAt, image: image, sampleCount: chars.length };
+          var samples = [];
+          for (var f = 0; f < features.length; f++) {
+            samples.push({ label: chars[f], feature: features[f], recordId: id, source: 'user' });
+          }
+          await persistRecord(record, samples);
+          state.records.push(record);
+          for (var u = 0; u < samples.length; u++) {
+            state.userSamples.push({ label: samples[u].label, feature: samples[u].feature, recordId: id });
+          }
+          keys[id] = 1;
+          keys[key] = 1;
+          added++;
+        } catch (err) {
+          console.warn('plate model: import record skipped', err);
+          skipped++;
+        }
+        if (n % 3 === 2) await nextTick();
+      }
+      state.records.sort(function (a, b) { return b.createdAt - a.createdAt; });
+      renderRecords();
+      updateStats();
+      if (added > 0) {
+        hideResult();
+        setStatus('训练样本已更新，点击“重新识别”可使用导入后的模型。');
+      }
+      setTrainMessage('导入完成：新增 ' + added + ' 条，跳过 ' + skipped + ' 条。', added === 0);
+    } catch (err) {
+      setTrainMessage('导入失败：' + (err && err.message ? err.message : '文件无法读取'), true);
+    } finally {
+      state.trainingBusy = false;
+      updateButtons();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); }
+    catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('复制失败，请手动选择车牌号复制。');
+  }
+
+  async function copyResult() {
+    var text = state.lastResult ? state.lastResult.text : '';
+    if (!text) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(text); }
+        catch (err) { fallbackCopy(text); }
+      } else {
+        fallbackCopy(text);
+      }
+      ui.copy.textContent = '已复制';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { ui.copy.textContent = '复制车牌号'; }, 1500);
+    } catch (err) {
+      showError(err && err.message ? err.message : '复制失败，请手动选择车牌号复制。');
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // 事件绑定与初始化
+  // ---------------------------------------------------------------------
+
+  ui.file.addEventListener('change', function () {
+    var file = ui.file.files && ui.file.files[0];
+    ui.file.value = '';
+    if (file) handleFile(file);
+  });
+  ui.recognize.addEventListener('click', function () { recognizeCurrent(); });
+  ui.clearCrop.addEventListener('click', handleClearCrop);
+  ui.trainForm.addEventListener('submit', handleTrainSubmit);
+  ui.trainLabel.addEventListener('input', function () { state.labelTouched = true; });
+  ui.copy.addEventListener('click', copyResult);
+  ui.exportBtn.addEventListener('click', handleExport);
+  ui.importInput.addEventListener('change', function () { handleImport(ui.importInput); });
+  ui.clearAll.addEventListener('click', handleClearAll);
+  ui.stage.addEventListener('pointerdown', onPointerDown);
+  ui.stage.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', function (evt) { onPointerUp(evt, false); });
+  window.addEventListener('pointercancel', function (evt) { onPointerUp(evt, true); });
+
+  updateStats();
+  updateButtons();
+  state.storageReady = initStorage();
+})();
+  </script>
+
 </body>
 </html>
